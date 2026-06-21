@@ -26,12 +26,12 @@ import utilz.LoadSave;
     }
     
     private void loadImgs(){
-        BufferedImage temp = LoadSave.GetSpriteAtlas(LoadSave.Submit_Button);
+        BufferedImage temp = LoadSave.GetSpriteAtlas(LoadSave.EXSubmit_Button);
         
         imgs = new BufferedImage[3];
         
         for(int i = 0; i< imgs.length;i++){
-            imgs[i] = temp.getSubimage(i*LHSB_WIDTH_DEFAULT, rowIndex*LHSB_HEIGHT_DEFAULT, LHSB_WIDTH_DEFAULT, LHSB_HEIGHT_DEFAULT);
+            imgs[i] = temp.getSubimage(i*LHSB_WIDTH_DEFAULT, 3*LHSB_HEIGHT_DEFAULT, LHSB_WIDTH_DEFAULT, LHSB_HEIGHT_DEFAULT);
         }
         
     }

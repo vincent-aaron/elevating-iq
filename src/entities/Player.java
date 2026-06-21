@@ -82,7 +82,7 @@ public class Player {
         }else if(Playing.gameOver == true){
             
         }
-        g.drawRect(495, 250, 70, 70);
+      //  g.drawRect(495, 250, 70, 70);
      // g.setColor(Color.red);//135
       //g.drawRect(hitbox.x, hitbox.y+ypos, hitbox.width, hitbox.height);
     }

@@ -152,7 +152,7 @@ public class EnemyManager {
            Player.stop = true;
            if(ypos == 0){
                ypos = 0;
-               Player.enemychecker = 16;
+               Player.enemychecker = 17;
            }
        }
    }

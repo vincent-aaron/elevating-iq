@@ -61,8 +61,8 @@ public class LevelOne extends State {
         this.playing = playing;
         player = new Player();
         createECBButtons();
+
         
-      //  initTimer();
     }
     
     private void createECBButtons(){
@@ -103,7 +103,6 @@ public class LevelOne extends State {
          }
     }
         
-    
     
     public void mousePressed(MouseEvent me) {
         
@@ -598,8 +597,9 @@ public class LevelOne extends State {
             if(Playing.paused == false){
             countdown--;
             if (countdown <= 0) {
-                  player.changewaterypos(-50);
-                  player.changewateryheight(50);
+                countdown = 25;
+                  player.changewaterypos(-25);
+                  player.changewateryheight(25);
                     if(next == true){
                      divider = 2;
                      next = false;
@@ -625,8 +625,8 @@ public class LevelOne extends State {
                       divider = 6;
                       next6 = true;
                      }
-                wrongcount ++;
-                countdown = 25;
+                wrongcount = wrongcount + 1;
+                
                 timer.stop();
             }
            }

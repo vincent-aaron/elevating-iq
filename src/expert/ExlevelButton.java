@@ -5,14 +5,15 @@ import gamestates.Gamestate;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
-import static utilz.Constants.UI.LevelHButtons.*;
+import static utilz.Constants.UI.LevelExButtons.*;
+
 import utilz.LoadSave;
 
 
 public class ExlevelButton {
     
     private int xPos,yPos,rowIndex,index;
-    private int xOffsetCenter = LHB_WIDTH/2;
+    private int xOffsetCenter = LEXB_WIDTH/2;
     private Gamestate state;
     private BufferedImage[] imgs;
     private boolean mouseOver,mousePressed;
@@ -36,10 +37,10 @@ public class ExlevelButton {
      
      private void loadImgs() {
      imgs =  new BufferedImage[3];
-     BufferedImage temp = LoadSave.GetSpriteAtlas(LoadSave.Level_Buttons_E);
+     BufferedImage temp = LoadSave.GetSpriteAtlas(LoadSave.Level_Buttons_Ex);
      
      for(int i = 0; i<imgs.length;i++)
-         imgs[i]= temp.getSubimage(i*LHB_WIDTH_DEFAULT, rowIndex*LHB_HEIGHT_DEFAULT, LHB_WIDTH_DEFAULT, LHB_HEIGHT_DEFAULT);
+         imgs[i]= temp.getSubimage(i*LEXB_WIDTH_DEFAULT, rowIndex*LEXB_HEIGHT_DEFAULT, LEXB_WIDTH_DEFAULT, LEXB_HEIGHT_DEFAULT);
         
     }
      public void draw(Graphics g){
@@ -89,6 +90,10 @@ public class ExlevelButton {
     public void resetBool(){
         mouseOver = false;
         mousePressed = false;
+    }
+    
+    public Gamestate getState(){
+        return state;
     }
     
 }

@@ -616,8 +616,8 @@ public class LevelFive extends State {
             if(Playing.paused == false){
             countdown--;
             if (countdown <= 0) {
-                  player.changewaterypos(-50);
-                  player.changewateryheight(50);
+                  player.changewaterypos(-25);
+                  player.changewateryheight(25);
                     if(next == true){
                      divider = 2;
                      next = false;
@@ -644,6 +644,7 @@ public class LevelFive extends State {
                       next6 = true;
                      }
                 wrongcount ++;
+                countdown = 25;
                 timer.stop();
             }
            }

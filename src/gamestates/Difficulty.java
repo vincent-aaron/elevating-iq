@@ -3,7 +3,11 @@ package gamestates;
 
 import PkmnAudio.AudioPlayer;
 import entities.Player;
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
@@ -12,6 +16,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import javax.swing.Timer;
 import stacking_rectangle.Games;
 import ui.DifficultyButton;
 import utilz.LoadSave;
@@ -21,7 +26,11 @@ public class Difficulty extends State implements Statemethods {
 
     private DifficultyButton[] dbuttons = new DifficultyButton[4];
     private BufferedImage diffbg = LoadSave.GetSpriteAtlas(LoadSave.Difficulty_Background);
-    public static int level1,level2,level3,level4,level5;
+    public static int level1,level2,level3,level4,level5,level6;
+    public static boolean drawLock = false;
+    public int countdown = 0,count = 1;
+    private boolean timerInitialized = false;
+    private Timer timer;
     
     public Difficulty(Games game) {
         super(game);
@@ -52,6 +61,11 @@ public class Difficulty extends State implements Statemethods {
          for(DifficultyButton db : dbuttons){
             db.draw(g);
         }
+         
+         if(drawLock == true){
+                drawLevelLock(g);
+                QCountdown();
+            }
     }
 
  
@@ -88,22 +102,23 @@ public class Difficulty extends State implements Statemethods {
                         }if(level5 > 200){
                             Playing.e5c=true;
                         }
+                        db.applyGamestate();
+                        if(db.getState() == Gamestate.EASY){
+                        game.getAudioPlayer().playSong(AudioPlayer.EASY);
+                         }
                         level1=0;
                         level2=0;
                         level3=0;
                         level4=0;
                         level5=0;
-                        db.applyGamestate();
-                        if(db.getState() == Gamestate.EASY){
-                        game.getAudioPlayer().playSong(AudioPlayer.EASY);
-                         }
                         break;
-                    }else if(dbuttons[1].isMousePressed() /*&& Playing.e5c == true*/){
+                    }else if(dbuttons[1].isMousePressed()){
                         checkLvlClr("Easy");
                         if(level5 > 200){
                             Playing.e5c=true;
                             checkLvlClr("Hard");
                         }
+                        if(Playing.e5c == true){
                          Playing.hard=true;
                         if(Playing.e5c == true){
                         if(level1 > 300){
@@ -122,22 +137,28 @@ public class Difficulty extends State implements Statemethods {
                             Playing.h5c=true;
                         }
                         }
-                       level1=0;
+
+                         db.applyGamestate();
+                         if(db.getState() == Gamestate.HARD){
+                       game.getAudioPlayer().playSong(AudioPlayer.HARD);
+                         }
+                        }else if(Playing.e5c == false){
+                            drawLock = true;
+                            count = 1;
+                        }
+                        Playing.e5c = false;
+                        level1=0;
                         level2=0;
                         level3=0;
                         level4=0;
                         level5=0;
-                         db.applyGamestate();
-                        if(db.getState() == Gamestate.HARD){
-                       game.getAudioPlayer().playSong(AudioPlayer.HARD);
-                         }
                          break;
                     }
-                    else if(dbuttons[2].isMousePressed() /*&& Playing.h5c == true*/){
-                        Playing.expert=true;
+                    else if(dbuttons[2].isMousePressed() ){
+                      
                         checkLvlClr("Hard");
-                        if(level5 > 300){
-                            Playing.h5c=true;
+                        if(level5> 300){
+                            Playing.h5c = true;
                             checkLvlClr("Expert");
                         }
                         Playing.expert=true;
@@ -157,16 +178,23 @@ public class Difficulty extends State implements Statemethods {
                         if(level5 > 400){
                             Playing.ex5c=true;
                         }
+                        
+                        db.applyGamestate();
+                         if(db.getState() == Gamestate.EXPERT){
+                        game.getAudioPlayer().playSong(AudioPlayer.EXPERT);
+                          }
+                         
+                        }else if(Playing.h5c == false){
+                            drawLock = true;
+                            count = 1;
                         }
+                        Playing.h5c = false;
                         level1=0;
                         level2=0;
                         level3=0;
                         level4=0;
                         level5=0;
-                         db.applyGamestate();
-                          if(db.getState() == Gamestate.EXPERT){
-                       game.getAudioPlayer().playSong(AudioPlayer.EXPERT);
-                          }
+                   
                          break;
                    }else if(dbuttons[3].isMousePressed()){
                      db.applyGamestate();
@@ -220,7 +248,8 @@ public class Difficulty extends State implements Statemethods {
                            level2 = set.getInt("Level2");
                            level3 = set.getInt("Level3");
                            level4 = set.getInt("Level4");
-                           level5 = set.getInt("Level5");  
+                           level5 = set.getInt("Level5"); 
+                          
                        }
                        state1.close();
                        set.close();
@@ -230,6 +259,33 @@ public class Difficulty extends State implements Statemethods {
            }
     }
     
+    public void QCountdown(){
+      if (!timerInitialized) {
+    timer = new Timer(1000, new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+            if(Playing.paused == false){
+            countdown--;
+            if (countdown <= 0 && count == 1) {
+                timer.stop();
+                countdown = 5;
+                count = 2;
+                drawLock = false;
+            }
+           }
+        }
+    });
+    timerInitialized = true;
+    }
+     if (timer.isRunning() == false) {
+            timer.start();
+            //System.out.println("ss");
+        }
+    }
     
+    public void drawLevelLock(Graphics g){
+        g.setColor(Color.red);
+        g.setFont(new Font("Dialog",Font.BOLD,25));
+        g.drawString("Difficulty Locked",410,250);
+    }
     
 }
